@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Animation - 100 Words</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    #heart-viewport {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #ui {
+      position: relative;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      transform: rotateY(-20deg) rotateX(10deg);
+    }
+
+    /* Sharp, crisp non-blurry text */
+    #ui .love_word {
+      color: #ff3388;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: Arial, sans-serif;
+      transform: translateY(-50%) rotateZ(-15deg);
+      text-shadow: 0 0 2px #ffffff, 0 0 5px #ff0066;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    #ui .love_horizontal {
+      position: absolute;
+      animation: heartCardioidLoop 18000ms infinite linear;
+      /* Adjusted spacing specifically for 100 items */
+      animation-delay: calc(var(--i) * -180ms);
+    }
+
+    /* Perfect ♡ Heart Shape Curve */
+    @keyframes heartCardioidLoop {
+      0% {
+        transform: translate3d(0px, -50px, -40px) scale(0.85) rotateZ(0deg);
+        opacity: 0.65;
+      }
+      15% {
+        transform: translate3d(130px, -165px, -10px) scale(0.95) rotateZ(28deg);
+        opacity: 0.85;
+      }
+      30% {
+        transform: translate3d(210px, -65px, 20px) scale(1.05) rotateZ(48deg);
+        opacity: 1;
+      }
+      45% {
+        transform: translate3d(115px, 95px, 50px) scale(1.15) rotateZ(22deg);
+        opacity: 1;
+      }
+      50% {
+        transform: translate3d(0px, 210px, 60px) scale(1.2) rotateZ(0deg);
+        opacity: 1;
+      }
+      55% {
+        transform: translate3d(-115px, 95px, 50px) scale(1.15) rotateZ(-22deg);
+        opacity: 1;
+      }
+      70% {
+        transform: translate3d(-210px, -65px, 20px) scale(1.05) rotateZ(-48deg);
+        opacity: 1;
+      }
+      85% {
+        transform: translate3d(-130px, -165px, -10px) scale(0.95) rotateZ(-28deg);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(0px, -50px, -40px) scale(0.85) rotateZ(0deg);
+        opacity: 0.65;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="heart-viewport">
+    <div id="ui"></div>
+  </div>
+
+  <script>
+    const uiContainer = document.getElementById('ui');
+    // Set to generate exactly 100 words
+    const totalWords = 100;
+
+    for (let i = 0; i < totalWords; i++) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'love_horizontal';
+      wrapper.style.setProperty('--i', i);
+
+      const word = document.createElement('div');
+      word.className = 'love_word';
+      word.textContent = 'I love you';
+
+      wrapper.appendChild(word);
+      uiContainer.appendChild(wrapper);
+    }
+  </script>
+</body>
+</html>
